@@ -100,3 +100,15 @@ def crop_aligned(img, det, size=IMG_SIZE, margin=MARGIN):
 def load_face(home, rel_path, cache):
     img = Image.open(Path(home) / "lfw_funneled" / rel_path).convert("RGB")
     return crop_aligned(img, cache.get(rel_path))
+
+def load_split(home, pairs, cache):
+    imgs_a, imgs_b, lms_a, lms_b, labels = [], [], [], [], []
+    for a, b, label, _ in pairs:
+        img_a, lm_a = load_face(home, a, cache)
+        img_b, lm_b = load_face(home, b, cache)
+        imgs_a.append(img_a)
+        imgs_b.append(img_b)
+        lms_a.append(lm_a)
+        lms_b.append(lm_b)
+        labels.append(label)
+    return np.stack(imgs_a), np.stack(imgs_b), np.stack(lms_a), np.stack(lms_b), np.array(labels)

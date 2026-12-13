@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw
 RECT_POSITIONS = ["top", "center", "bottom", "left", "right"]
 RECT_AREAS = [10, 20, 30, 40]
 NAMED_TYPES = ["surgical_mask", "sunglasses", "eyeglasses", "scarf"]
+SPLIT_IDS = {"train": 0, "val": 1, "test": 2}
 
 
 def all_conditions():
@@ -141,3 +142,13 @@ def apply_occlusion(img, lm, cond, rng):
     out = img.copy()
     out[mask] = tex[mask]
     return out, mask
+
+def occlude_set(imgs, lms, cond, split, seed=0):
+    cond_id = all_conditions().index(cond)
+    outs, masks = [], []
+    for i, (img, lm) in enumerate(zip(imgs, lms)):
+        rng = np.random.default_rng([seed, SPLIT_IDS[split], cond_id, i])
+        out, mask = apply_occlusion(img, lm, cond, rng)
+        outs.append(out)
+        masks.append(mask)
+    return np.stack(outs), np.stack(masks)
