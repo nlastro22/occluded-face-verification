@@ -1,6 +1,6 @@
 # Verifikacija lica pri djelomičnom zaklanjanju
 
-Projekt iz kolegija Biometrijski sustavi (tema 8). Istražuje se kako maske, naočale i
+Projekt istražuje kako maske, naočale i
 slučajni zakloni utječu na verifikaciju lica ("jesu li ove dvije slike ista osoba?")
 te može li **maskiranje značajki** uz **automatski detektor zaklona** smanjiti pogreške.
 
@@ -121,12 +121,3 @@ src/detector.py     detektor zaklona
 src/pipeline.py     zajednički dijelovi cjevovoda (analiza neuspjeha, demo)
 scripts/            provjere, eksperimenti, demonstracija
 ```
-
-## Doprinos članova tima
-
-- **Nika Laštro:** preuzimanje i podjela LFW-a, detekcija lica i orijentira, generator
-  zaklona (`src/data.py`, `src/occlusion.py`, `scripts/check_*.py`, `scripts/show_occlusions.py`)
-- **Andrej Jurišić:** konfiguracija okruženja, verifikacijski cjevovod i FaceNet embeddinzi,
-  metrike (EER, TAR@FAR, FAR, FRR), osnovna i prilagođena metoda, detektor zaklona, eksperimenti,
-  analiza neuspjeha i demonstracija (`src/model.py`, `src/metrics.py`, `src/masking.py`,
-  `src/detector.py`, `src/pipeline.py`, ostale skripte)
