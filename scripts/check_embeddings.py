@@ -35,7 +35,6 @@ gen, imp = scores[labels == 1], scores[labels == 0]
 print(f"\nIste osobe (genuine):     prosjek {gen.mean():.3f}, std {gen.std():.3f}")
 print(f"Različite osobe (impostor): prosjek {imp.mean():.3f}, std {imp.std():.3f}")
 
-# Gruba provjera: koliko parova je točno pri jednostavnom pragu na sredini
 thr = (gen.mean() + imp.mean()) / 2
 acc = ((scores >= thr) == (labels == 1)).mean()
 print(f"Točnost uz prag {thr:.3f}: {acc * 100:.1f} %")
