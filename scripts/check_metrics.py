@@ -28,7 +28,6 @@ def scores_for(split):
 val_s, val_l = scores_for("val")
 test_s, test_l = scores_for("test")
 
-# 1) Metrike izmjerene na svakom skupu zasebno
 for name, s, l in [("VAL", val_s, val_l), ("TEST", test_s, test_l)]:
     e, e_thr = eer(s, l)
     t1, _ = tar_at_far(s, l, 0.01)
@@ -36,14 +35,12 @@ for name, s, l in [("VAL", val_s, val_l), ("TEST", test_s, test_l)]:
     print(f"{name:4s}  EER {e * 100:5.2f} % (prag {e_thr:.3f})   "
           f"TAR@FAR=1% {t1 * 100:6.2f} %   TAR@FAR=0.1% {t01 * 100:6.2f} %")
 
-# 2) Pravi protokol: prag se bira na VAL, a greške se mjere na TEST
 thr = eer(val_s, val_l)[1]
 far, frr = far_frr(test_s, test_l, thr)
 print(f"\nPrag s VAL (EER točka): {thr:.3f}")
 print(f"Na TEST uz taj prag: FAR {far * 100:.2f} %, FRR {frr * 100:.2f} %, "
       f"točnost {(1 - (far + frr) / 2) * 100:.2f} %")
 
-# 3) ROC krivulja za test skup
 _, far_c, frr_c = roc_curve(test_s, test_l)
 Path("results").mkdir(exist_ok=True)
 plt.figure(figsize=(5, 4))
